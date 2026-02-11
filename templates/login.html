@@ -1,0 +1,17 @@
+﻿{% extends "layout.html" %}
+
+{% block content %}
+<section>
+  <h2>Login</h2>
+  <form class="card" autocomplete="off">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" required />
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required />
+
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="muted">Auth is scaffolded but not implemented yet.</p>
+</section>
+{% endblock %}

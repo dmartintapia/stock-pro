@@ -1,0 +1,58 @@
+﻿{% extends "layout.html" %}
+
+{% block content %}
+<section class="section-stack">
+  <div class="content-grid two-col">
+    <article class="card sticky-card">
+      <div class="card-head compact">
+        <h3>Nuevo depósito</h3>
+        <span class="pill accent">Base</span>
+      </div>
+
+      <form id="warehouse-form" class="form-grid" autocomplete="off">
+        <label for="warehouse-name">Nombre del depósito</label>
+        <input id="warehouse-name" name="name" placeholder="Ej: Casa Central" required />
+
+        <label for="warehouse-place">Lugar</label>
+        <input id="warehouse-place" name="place" placeholder="Ej: Rosario" required />
+
+        <label for="warehouse-sector">Sector</label>
+        <input id="warehouse-sector" name="sector" placeholder="Ej: Rack A / Pasillo 2" required />
+
+        <div class="actions-row">
+          <button type="submit" class="btn-main">Crear depósito</button>
+        </div>
+      </form>
+
+      <p id="warehouses-message" class="alert muted"></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head compact">
+        <div>
+          <h3>Depósitos cargados</h3>
+          <p id="warehouses-count" class="helper-text">0 depósitos</p>
+        </div>
+        <a class="btn-soft" href="{{ url_for('web.movements') }}">Ir a movimientos</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Lugar</th>
+              <th>Sector</th>
+            </tr>
+          </thead>
+          <tbody id="warehouses-body"></tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/warehouses.js') }}"></script>
+{% endblock %}

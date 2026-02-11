@@ -1,0 +1,77 @@
+﻿{% extends "layout.html" %}
+
+{% block content %}
+<section class="section-stack">
+  <div class="content-grid two-col">
+    <article class="card sticky-card">
+      <div class="card-head compact">
+        <h3 id="product-form-title">Nuevo producto</h3>
+        <span class="pill neutral">ABM</span>
+      </div>
+
+      <form id="product-form" class="form-grid" autocomplete="off">
+        <input type="hidden" id="product-id" />
+
+        <label for="sku">SKU</label>
+        <input id="sku" name="sku" required />
+
+        <label for="name">Nombre comercial</label>
+        <input id="name" name="name" required />
+
+        <div class="inline-grid three">
+          <div>
+            <label for="cost">Costo</label>
+            <input id="cost" name="cost" type="number" min="0" step="0.01" value="0" required />
+          </div>
+          <div>
+            <label for="price">Precio</label>
+            <input id="price" name="price" type="number" min="0" step="0.01" value="0" required />
+          </div>
+          <div>
+            <label for="min_stock">Mínimo (alerta)</label>
+            <input id="min_stock" name="min_stock" type="number" min="0" step="1" value="0" required />
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="submit" id="product-submit" class="btn-main">Guardar</button>
+          <button type="button" id="product-cancel" class="btn-soft" hidden>Cancelar</button>
+        </div>
+      </form>
+
+      <p id="products-message" class="alert muted"></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head compact">
+        <div>
+          <h3>Catálogo</h3>
+          <p id="products-count" class="helper-text">0 productos</p>
+        </div>
+        <input id="products-search" class="search-input" placeholder="Buscar por SKU o nombre" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>SKU</th>
+              <th>Nombre</th>
+              <th>Costo</th>
+              <th>Precio</th>
+              <th>Mínimo</th>
+              <th>Depósito / Ubicación</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/products.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,101 @@
+﻿{% extends "layout.html" %}
+
+{% block content %}
+<section class="section-stack">
+  <div class="content-grid two-col">
+    <article class="card sticky-card">
+      <div class="card-head compact">
+        <h3>Nuevo movimiento</h3>
+        <span class="pill accent">Operación</span>
+      </div>
+
+      <form id="movement-form" class="form-grid" autocomplete="off">
+        <label for="type">Tipo</label>
+        <select id="type" name="type">
+          <option value="in">Ingreso</option>
+          <option value="out">Egreso</option>
+          <option value="transfer">Transferencia</option>
+        </select>
+
+        <label for="product_id">Producto</label>
+        <select id="product_id" name="product_id" required></select>
+
+        <div id="warehouse-from-wrap">
+          <label for="warehouse_from">Depósito origen</label>
+          <select id="warehouse_from" name="warehouse_from"></select>
+          <p id="origin-stock-hint" class="helper-text"></p>
+        </div>
+
+        <div id="warehouse-to-wrap">
+          <label for="warehouse_to">Depósito destino</label>
+          <select id="warehouse_to" name="warehouse_to"></select>
+        </div>
+
+        <div class="inline-grid two">
+          <div>
+            <label for="qty">Cantidad</label>
+            <input id="qty" name="qty" type="number" min="1" step="1" required />
+          </div>
+          <div>
+            <label for="ts">Fecha y hora</label>
+            <input id="ts" name="ts" type="datetime-local" />
+          </div>
+        </div>
+
+        <label for="note">Nota</label>
+        <input id="note" name="note" placeholder="Motivo o referencia" />
+
+        <div class="actions-row">
+          <button id="movement-submit" type="submit" class="btn-main">Registrar</button>
+          <a class="btn-soft" href="{{ url_for('web.warehouses') }}">+ Crear depósito</a>
+        </div>
+      </form>
+
+      <p id="movements-message" class="alert muted"></p>
+      <p class="helper-text">Si no tenés depósitos cargados, creá uno en la sección Depósitos.</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head compact">
+        <div>
+          <h3>Historial</h3>
+          <p class="helper-text">Filtrá por rango para auditoría operativa.</p>
+        </div>
+      </div>
+
+      <div class="filters-row modern">
+        <div>
+          <label for="filter-from">Desde</label>
+          <input id="filter-from" type="date" />
+        </div>
+        <div>
+          <label for="filter-to">Hasta</label>
+          <input id="filter-to" type="date" />
+        </div>
+        <button id="apply-filters" type="button" class="btn-main">Filtrar</button>
+        <button id="clear-filters" type="button" class="btn-soft">Limpiar</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Producto</th>
+              <th>Origen</th>
+              <th>Destino</th>
+              <th>Cantidad</th>
+              <th>Nota</th>
+            </tr>
+          </thead>
+          <tbody id="movements-body"></tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/movements.js') }}"></script>
+{% endblock %}

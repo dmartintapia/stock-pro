@@ -1,0 +1,67 @@
+﻿{% extends "layout.html" %}
+
+{% block content %}
+<section class="section-stack">
+  <div class="hero-card">
+    <div>
+      <h2>Estado general</h2>
+      <p>Controlá salud de inventario y detectá faltantes antes de que impacten ventas.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-main" href="{{ url_for('web.movements') }}">Registrar movimiento</a>
+      <a class="btn-soft" href="{{ url_for('web.products') }}">Administrar catálogo</a>
+    </div>
+  </div>
+
+  <div class="stats-grid stats-grid-5">
+    <article class="card stat-card">
+      <span class="stat-kicker">Productos</span>
+      <p id="stat-products" class="stat-value">-</p>
+    </article>
+    <article class="card stat-card">
+      <span class="stat-kicker">Depósitos</span>
+      <p id="stat-warehouses" class="stat-value">-</p>
+    </article>
+    <article class="card stat-card">
+      <span class="stat-kicker">Movimientos</span>
+      <p id="stat-movements" class="stat-value">-</p>
+    </article>
+    <article class="card stat-card">
+      <span class="stat-kicker">Unidades en stock</span>
+      <p id="stat-units" class="stat-value">-</p>
+    </article>
+    <article class="card stat-card warning">
+      <span class="stat-kicker">Stock bajo</span>
+      <p id="stat-low" class="stat-value">-</p>
+    </article>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h3>Productos por debajo del mínimo</h3>
+        <p id="dashboard-message" class="helper-text">Cargando métricas...</p>
+      </div>
+      <span id="stock-health-pill" class="pill neutral">Analizando</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Producto</th>
+            <th>Stock actual</th>
+            <th>Stock mínimo</th>
+            <th>Brecha</th>
+          </tr>
+        </thead>
+        <tbody id="low-stock-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

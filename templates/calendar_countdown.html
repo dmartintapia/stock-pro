@@ -1,0 +1,77 @@
+﻿{% extends "layout.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/calendar_countdown.css') }}" />
+
+<section class="meeting-shell">
+  <article class="meeting-hero">
+    <div>
+      <p class="meeting-kicker">Google Calendar Countdown</p>
+      <h2>Tu proxima reunion, sin perder un minuto</h2>
+      <p>
+        Conecta tu cuenta de Google y mira en tiempo real cuanto falta para tu siguiente reunion: dias,
+        horas y minutos.
+      </p>
+    </div>
+    <div class="meeting-badge">Live Sync</div>
+  </article>
+
+  <article class="meeting-card">
+    <div class="meeting-card-head">
+      <h3>Conexion</h3>
+      <span id="auth-status-pill" class="pill neutral">Sin conectar</span>
+    </div>
+
+    <div class="meeting-form-grid">
+      <label for="google-client-id">Google Client ID</label>
+      <input id="google-client-id" type="text" placeholder="Tu OAuth 2.0 Client ID" autocomplete="off" />
+
+      <label for="google-api-key">Google API Key</label>
+      <input id="google-api-key" type="text" placeholder="Tu API key" autocomplete="off" />
+
+      <label for="calendar-id">Calendar ID</label>
+      <input id="calendar-id" type="text" value="primary" placeholder="primary" autocomplete="off" />
+    </div>
+
+    <div class="meeting-actions">
+      <button id="btn-connect" class="btn-main" type="button">Conectar con Google</button>
+      <button id="btn-refresh" class="btn-soft" type="button" disabled>Actualizar evento</button>
+      <button id="btn-disconnect" class="btn-danger" type="button" disabled>Desconectar</button>
+    </div>
+
+    <p class="helper-text">
+      Tip: crea tu Client ID y API key en Google Cloud Console, habilitando Google Calendar API.
+    </p>
+    <p id="meeting-message" class="alert"></p>
+  </article>
+
+  <article class="meeting-countdown-card">
+    <div class="meeting-card-head">
+      <div>
+        <h3 id="meeting-title">Esperando conexion...</h3>
+        <p id="meeting-meta" class="helper-text">Conecta tu cuenta para ver tu proxima reunion.</p>
+      </div>
+      <span id="meeting-state-pill" class="pill neutral">Idle</span>
+    </div>
+
+    <div class="countdown-grid" aria-live="polite">
+      <div class="count-box">
+        <span id="count-days" class="count-value">0</span>
+        <span class="count-label">dias</span>
+      </div>
+      <div class="count-box">
+        <span id="count-hours" class="count-value">0</span>
+        <span class="count-label">horas</span>
+      </div>
+      <div class="count-box">
+        <span id="count-minutes" class="count-value">0</span>
+        <span class="count-label">minutos</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://apis.google.com/js/api.js" async defer></script>
+<script src="{{ url_for('static', filename='js/calendar_countdown.js') }}"></script>
+{% endblock %}

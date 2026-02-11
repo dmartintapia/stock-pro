@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ page_title or "stock-pro" }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  </head>
+  <body class="app-body">
+    <div class="bg-layer"></div>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="{{ url_for('web.dashboard') }}">
+          <span class="brand-mark">SP</span>
+          <span>
+            <strong>stock-pro</strong>
+            <small>Inventory Intelligence</small>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <a class="nav-link {% if request.path.startswith('/dashboard') %}active{% endif %}" href="{{ url_for('web.dashboard') }}">Dashboard</a>
+          <a class="nav-link {% if request.path.startswith('/products') %}active{% endif %}" href="{{ url_for('web.products') }}">Productos</a>
+          <a class="nav-link {% if request.path.startswith('/warehouses') %}active{% endif %}" href="{{ url_for('web.warehouses') }}">Depósitos</a>
+          <a class="nav-link {% if request.path.startswith('/movements') %}active{% endif %}" href="{{ url_for('web.movements') }}">Movimientos</a>
+          <a class="nav-link {% if request.path.startswith('/calendar-countdown') %}active{% endif %}" href="{{ url_for('web.calendar_countdown') }}">Reunión</a>
+        </nav>
+
+        <div class="sidebar-tip">
+          <p>Tip operativo</p>
+          <small>Usá transferencias para mantener trazabilidad entre depósitos.</small>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <h1>{{ page_title or "stock-pro" }}</h1>
+            <p>Gestión de inventario simple, rápida y auditable.</p>
+          </div>
+          <a class="ghost-link" href="{{ url_for('web.products') }}">+ Nuevo producto</a>
+        </header>
+
+        <section class="page-content">{% block content %}{% endblock %}</section>
+      </main>
+    </div>
+  </body>
+</html>
